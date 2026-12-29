@@ -1,48 +1,24 @@
-# Frappe UI Starter
-
-This template should help get you started developing custom frontend for Frappe
-apps with Vue 3 and the Frappe UI package.
+# Planner frontend
 
 ## Requirements
 
-Use Node.js 20.19 or later and Yarn Classic (1.x). Planner uses Frappe UI 1.1,
-Vue 3.5, and Tailwind CSS 3.4; Frappe UI does not support Tailwind CSS 4 yet.
+Use Yarn Classic (1.x) with Node.js 20.19+ on the 20.x line or Node.js 22.12+
+for Vite 7. Planner uses Frappe UI 1.1, Vue 3.5 and Tailwind CSS 3.4.
+Frappe UI does not support Tailwind CSS 4 yet.
 
 Install the locked dependencies with `yarn install --frozen-lockfile` and build
 with `yarn build` from this directory.
 
-The `postcss-selector-parser` resolution keeps Tailwind Typography's pinned
-transitive dependency on the patched 6.1.5 release (GHSA-rj75-hqrm-r3gf).
+The `postcss-selector-parser` resolution selects 6.1.6 to address
+[GHSA-67xj-gfww-g738](https://github.com/advisories/GHSA-67xj-gfww-g738).
+Yarn warns because Tailwind Typography still requests exactly 6.0.10.
 
-This boilerplate sets up Vue 3, Vue Router, TailwindCSS, and Frappe UI out of
-the box.
+## Local testing
 
-## Usage
-
-This template is meant to be cloned inside an existing Frappe App. Assuming your
-apps name is `todo`. Clone this template in the root folder of your app using `degit`.
-
-```
-cd apps/todo
-npx degit netchampfaris/frappe-ui-starter frontend
-cd frontend
-yarn
-yarn dev
-```
-
-In a development environment, you need to put the below key-value pair in your `site_config.json` file:
-
-```
-"ignore_csrf": 1
-```
-
-This will prevent `CSRFToken` errors while using the vite dev server. In production environment, the `csrf_token` is attached to the `window` object in `index.html` for you.
-
-The Vite dev server will start on the port `8080`. This can be changed from `vite.config.js`.
-The development server is configured to proxy your frappe app (usually running on port `8000`). If you have a site named `todo.test`, open `http://todo.test:8080` in your browser. If you see a button named "Click to send 'ping' request", congratulations!
-
-If you notice the browser URL is `/frontend`, this is the base URL where your frontend app will run in production.
-To change this, open `src/router.js` and change the base URL passed to `createWebHistory`.
+Run `node --test src/utils/*.test.mjs` for unit tests. Keep Vite on loopback
+when using `yarn dev`. For authenticated testing, build the app and open
+`/planner` through the local Frappe site so Frappe can render the CSRF token.
+Keep CSRF checks enabled.
 
 ## Resources
 
